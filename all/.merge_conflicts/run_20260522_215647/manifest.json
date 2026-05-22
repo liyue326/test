@@ -1,0 +1,45 @@
+{
+  "run": "run_20260522_215647",
+  "target_root": "/Users/liyue/Desktop/all",
+  "conflict_mode": "manual",
+  "conflict_count": 3,
+  "conflicts": [
+    {
+      "path": "backend/schema.sql",
+      "target_file": "/Users/liyue/Desktop/all/backend/schema.sql",
+      "incoming_file": "/Users/liyue/Desktop/u/output/run_20260522_215647/backend/schema.sql",
+      "staging_dir": "/Users/liyue/Desktop/all/.merge_conflicts/run_20260522_215647/backend",
+      "current_copy": "/Users/liyue/Desktop/all/.merge_conflicts/run_20260522_215647/backend/schema.sql.current",
+      "incoming_copy": "/Users/liyue/Desktop/all/.merge_conflicts/run_20260522_215647/backend/schema.sql.incoming",
+      "resolution": "pending_manual"
+    },
+    {
+      "path": "backend/api/routes.py",
+      "target_file": "/Users/liyue/Desktop/all/backend/api/routes.py",
+      "incoming_file": "/Users/liyue/Desktop/u/output/run_20260522_215647/backend/api/routes.py",
+      "staging_dir": "/Users/liyue/Desktop/all/.merge_conflicts/run_20260522_215647/backend/api",
+      "current_copy": "/Users/liyue/Desktop/all/.merge_conflicts/run_20260522_215647/backend/api/routes.py.current",
+      "incoming_copy": "/Users/liyue/Desktop/all/.merge_conflicts/run_20260522_215647/backend/api/routes.py.incoming",
+      "resolution": "pending_manual"
+    },
+    {
+      "path": "frontend/src/router/index.js",
+      "target_file": "/Users/liyue/Desktop/all/frontend/src/router/index.js",
+      "incoming_file": "/Users/liyue/Desktop/u/output/run_20260522_215647/frontend/src/router/index.js",
+      "staging_dir": "/Users/liyue/Desktop/all/.merge_conflicts/run_20260522_215647/frontend/src/router",
+      "current_copy": "/Users/liyue/Desktop/all/.merge_conflicts/run_20260522_215647/frontend/src/router/index.js.current",
+      "incoming_copy": "/Users/liyue/Desktop/all/.merge_conflicts/run_20260522_215647/frontend/src/router/index.js.incoming",
+      "resolution": "pending_manual"
+    }
+  ],
+  "merged_without_conflict": {
+    "backend": [
+      "models/health.py"
+    ],
+    "frontend": [
+      "src/api/health.js",
+      "src/views/HealthView.vue"
+    ]
+  },
+  "how_to_resolve": "每个冲突目录含 .current（主项目现有）与 .incoming（新生成）。人工合并后，将结果写回主项目对应路径，再删除 .merge_conflicts 下该条记录。"
+}

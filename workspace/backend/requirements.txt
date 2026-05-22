@@ -1,0 +1,9 @@
+# 使用「uvicorn」而非 uvicorn[standard]，避免旧环境编译 uvloop/httptools 失败。
+# 安装前请先执行：python -m pip install --upgrade pip setuptools wheel
+fastapi==0.109.2
+uvicorn==0.27.1
+sqlalchemy==2.0.23
+redis==5.0.1
+pydantic==2.5.3
+pydantic-settings==2.1.0
+python-multipart==0.0.6

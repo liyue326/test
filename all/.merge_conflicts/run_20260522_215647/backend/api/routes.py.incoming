@@ -1,0 +1,12 @@
+from fastapi import APIRouter
+from models.health import HealthCheck
+from fastapi.exceptions import HTTPException
+
+router = APIRouter(prefix="/api")
+
+@router.get("/health")
+async def health_check() -> HealthCheck:
+    try:
+        return HealthCheck(status="ok")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

@@ -1,0 +1,2 @@
+# 仅在使用 PostgreSQL 时额外安装： pip install -r requirements-postgres.txt
+psycopg2-binary==2.9.9

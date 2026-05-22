@@ -1,0 +1,22 @@
+{
+  "run": "run_20260522_214718",
+  "target_root": "/Users/liyue/Desktop/all",
+  "conflict_mode": "manual",
+  "conflict_count": 1,
+  "conflicts": [
+    {
+      "path": "backend/api/routes.py",
+      "target_file": "/Users/liyue/Desktop/all/backend/api/routes.py",
+      "incoming_file": "/Users/liyue/Desktop/u/output/run_20260522_214718/backend/api/routes.py",
+      "staging_dir": "/Users/liyue/Desktop/all/.merge_conflicts/run_20260522_214718/backend/api",
+      "current_copy": "/Users/liyue/Desktop/all/.merge_conflicts/run_20260522_214718/backend/api/routes.py.current",
+      "incoming_copy": "/Users/liyue/Desktop/all/.merge_conflicts/run_20260522_214718/backend/api/routes.py.incoming",
+      "resolution": "pending_manual"
+    }
+  ],
+  "merged_without_conflict": {
+    "backend": [],
+    "frontend": []
+  },
+  "how_to_resolve": "每个冲突目录含 .current（主项目现有）与 .incoming（新生成）。人工合并后，将结果写回主项目对应路径，再删除 .merge_conflicts 下该条记录。"
+}
