@@ -22,4 +22,3 @@ def login(body: LoginBody):
     if len(body.password) < 6:
         raise HTTPException(400, "密码过短")
     return {"token": "demo-token"}
-# modified locally
