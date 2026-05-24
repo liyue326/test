@@ -1,25 +1,22 @@
 <template>
-  <div class="health-view">
-    <h1>健康检查</h1>
+  <div class="health-container">
+    <h2>健康检查</h2>
     <p>当前日期: {{ currentDate }}</p>
-    <!-- 其他健康检查内容 -->
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref } from 'vue';
 
-const currentDate = ref('');
-
-onMounted(() => {
-  const today = new Date();
-  // 去掉年月，只显示日
-  currentDate.value = today.getDate();
-});
+const currentDate = ref(new Date().toLocaleDateString());
 </script>
 
 <style scoped>
-.health-view {
+.health-container {
+  max-width: 600px;
+  margin: 50px auto;
   padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
 }
 </style>
