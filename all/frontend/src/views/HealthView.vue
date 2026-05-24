@@ -1,34 +1,25 @@
 <template>
   <div class="health-view">
-    <h1>健康状态</h1>
-    <div v-if="loading">加载中...</div>
-    <div v-else>{{ status }}</div>
+    <h1>健康检查</h1>
+    <p>当前日期: {{ currentDate }}</p>
+    <!-- 其他健康检查内容 -->
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { getHealth } from '../api/health';
 
-const status = ref('');
-const loading = ref(true);
+const currentDate = ref('');
 
-onMounted(async () => {
-  try {
-    const response = await getHealth();
-    status.value = response.data.status;
-  } catch (error) {
-    alert('无法获取健康状态');
-    console.error(error);
-  } finally {
-    loading.value = false;
-  }
+onMounted(() => {
+  const today = new Date();
+  // 去掉年月，只显示日
+  currentDate.value = today.getDate();
 });
 </script>
 
 <style scoped>
 .health-view {
-  text-align: center;
   padding: 20px;
 }
 </style>

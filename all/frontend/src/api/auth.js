@@ -20,3 +20,11 @@ export async function login(data) {
   if (!res.ok) throw new Error("登录失败");
   return res.json();
 }
+
+export async function deleteUser(user_id) {
+  const res = await fetch(`${BASE}/api/auth/users/${user_id}/delete`, {
+    method: "DELETE",
+  });
+  if (!res.ok) throw new Error("删除用户失败");
+  return res.json();
+}
