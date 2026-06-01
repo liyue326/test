@@ -1,11 +1,17 @@
-import { createRouter, createWebHistory } from "vue-router";
+import { createRouter, createWebHistory } from 'vue-router';
+import UserInfoView from '../views/UserInfoView.vue';
 
 const routes = [
-  { path: "/", redirect: "/login" },
-  { path: "/login", component: () => import("../views/LoginView.vue") },
+  {
+    path: '/user-info',
+    name: 'UserInfo',
+    component: UserInfoView,
+  },
 ];
 
-export default createRouter({
+const router = createRouter({
   history: createWebHistory(),
   routes,
 });
+
+export default router;
