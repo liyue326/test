@@ -6,13 +6,14 @@
     <input v-model="email" placeholder="邮箱" />
     <button :disabled="loading" @click="onLogin">登录</button>
     <button :disabled="loading" @click="onRegister">注册</button>
+    <button :disabled="loading" @click="onLogout">注销</button>
     <p>{{ msg }}</p>
   </div>
 </template>
 
 <script setup>
 import { ref } from "vue";
-import { login, register } from "../api/auth.js";
+import { login, register, logout } from "../api/auth.js";
 
 const username = ref("");
 const password = ref("");
@@ -41,6 +42,18 @@ async function onRegister() {
       email: email.value,
     });
     msg.value = "注册成功";
+  } catch (e) {
+    msg.value = String(e);
+  } finally {
+    loading.value = false;
+  }
+}
+
+async function onLogout() {
+  loading.value = true;
+  try {
+    await logout();
+    msg.value = "已注销";
   } catch (e) {
     msg.value = String(e);
   } finally {
