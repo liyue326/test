@@ -23,7 +23,7 @@ def login(body: LoginBody):
         raise HTTPException(400, "密码过短")
     return {"token": "demo-token"}
 
-@router.delete("/users/{user_id}/delete")
-def delete_user(user_id: int):
-    # 这里可以添加删除用户逻辑
-    return {"ok": True, "message": f"用户 {user_id} 已删除"}
+@router.post("/logout")
+def logout():
+    # 简单注销逻辑：无状态 token，仅返回成功
+    return {"ok": True, "msg": "已注销"}
