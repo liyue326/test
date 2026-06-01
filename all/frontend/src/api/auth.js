@@ -7,7 +7,10 @@ export async function register(data) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
-  if (!res.ok) throw new Error("注册失败");
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.detail || `注册失败: ${res.status} ${res.statusText}`);
+  }
   return res.json();
 }
 
@@ -17,14 +20,9 @@ export async function login(data) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
-  if (!res.ok) throw new Error("登录失败");
-  return res.json();
-}
-
-export async function deleteUser(user_id) {
-  const res = await fetch(`${BASE}/api/auth/users/${user_id}/delete`, {
-    method: "DELETE",
-  });
-  if (!res.ok) throw new Error("删除用户失败");
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.detail || `登录失败: ${res.status} ${res.statusText}`);
+  }
   return res.json();
 }

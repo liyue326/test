@@ -26,7 +26,7 @@ async function onLogin() {
     const data = await login({ username: username.value, password: password.value });
     msg.value = `登录成功: ${data.token}`;
   } catch (e) {
-    msg.value = String(e);
+    msg.value = e.message || String(e);
   } finally {
     loading.value = false;
   }
@@ -42,7 +42,7 @@ async function onRegister() {
     });
     msg.value = "注册成功";
   } catch (e) {
-    msg.value = String(e);
+    msg.value = e.message || String(e);
   } finally {
     loading.value = false;
   }

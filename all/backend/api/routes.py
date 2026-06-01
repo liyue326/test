@@ -15,15 +15,15 @@ class LoginBody(BaseModel):
 
 @router.post("/register")
 def register(body: RegisterBody):
+    # 模拟基础校验（后续应接入 service + hash）
+    if not body.username or not body.password or not body.email:
+        raise HTTPException(status_code=400, detail="用户名、密码、邮箱均为必填")
+    if len(body.password) < 6:
+        raise HTTPException(status_code=400, detail="密码至少6位")
     return {"ok": True, "user": body.username}
 
 @router.post("/login")
 def login(body: LoginBody):
     if len(body.password) < 6:
-        raise HTTPException(400, "密码过短")
+        raise HTTPException(status_code=400, detail="密码过短")
     return {"token": "demo-token"}
-
-@router.delete("/users/{user_id}/delete")
-def delete_user(user_id: int):
-    # 这里可以添加删除用户逻辑
-    return {"ok": True, "message": f"用户 {user_id} 已删除"}
