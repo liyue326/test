@@ -1,8 +1,5 @@
-"""REST 路由 — 与 api_contract 对齐"""
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-
-router = APIRouter(prefix="/api/auth")
 
 class RegisterBody(BaseModel):
     username: str
@@ -12,6 +9,11 @@ class RegisterBody(BaseModel):
 class LoginBody(BaseModel):
     username: str
     password: str
+
+class LogoutResponse(BaseModel):
+    message: str
+
+router = APIRouter(prefix="/api/auth")
 
 @router.post("/register")
 def register(body: RegisterBody):
@@ -23,7 +25,7 @@ def login(body: LoginBody):
         raise HTTPException(400, "密码过短")
     return {"token": "demo-token"}
 
-@router.delete("/users/{user_id}/delete")
-def delete_user(user_id: int):
-    # 这里可以添加删除用户逻辑
-    return {"ok": True, "message": f"用户 {user_id} 已删除"}
+@router.post("/logout", response_model=LogoutResponse)
+def logout():
+    # 这里可以添加注销逻辑，例如清除session或token等
+    return {"message": "Successfully logged out"}
