@@ -1,55 +1,37 @@
 <template>
-  <div class="login-page">
-    <h1>登录 / 注册</h1>
-    <input v-model="username" placeholder="用户名" />
-    <input v-model="password" type="password" placeholder="密码" />
-    <input v-model="email" placeholder="邮箱" />
-    <button :disabled="loading" @click="onLogin">登录</button>
-    <button :disabled="loading" @click="onRegister">注册</button>
-    <p>{{ msg }}</p>
+  <div class="login">
+    <h2>登录</h2>
+    <form @submit.prevent="handleLogin">
+      <div>
+        <label for="username">用户名:</label>
+        <input type="text" id="username" v-model="username" required />
+      </div>
+      <div>
+        <label for="password">密码:</label>
+        <input type="password" id="password" v-model="password" required />
+      </div>
+      <button type="submit" :disabled="loading">登录</button>
+    </form>
   </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
-import { login, register } from "../api/auth.js";
+import { ref } from 'vue'
+import { login } from '../api/auth'
 
-const username = ref("");
-const password = ref("");
-const email = ref("");
-const msg = ref("");
-const loading = ref(false);
+const username = ref('')
+const password = ref('')
+const loading = ref(false)
 
-async function onLogin() {
-  loading.value = true;
+const handleLogin = async () => {
+  loading.value = true
   try {
-    const data = await login({ username: username.value, password: password.value });
-    msg.value = `登录成功: ${data.token}`;
-  } catch (e) {
-    msg.value = String(e);
-  } finally {
-    loading.value = false;
+    const response = await login({ username: username.value, password: password.value })
+    alert('登录成功!')
+    // 这里可以添加跳转到其他页面的逻辑
+  } catch (error) {
+    alert('登录失败: ' + error.message)
   }
-}
-
-async function onRegister() {
-  loading.value = true;
-  try {
-    await register({
-      username: username.value,
-      password: password.value,
-      email: email.value,
-    });
-    msg.value = "注册成功";
-  } catch (e) {
-    msg.value = String(e);
-  } finally {
-    loading.value = false;
-  }
+  loading.value = false
 }
 </script>
-
-<style scoped>
-.login-page { max-width: 400px; margin: 2rem auto; }
-input { display: block; width: 100%; margin: 0.5rem 0; padding: 0.5rem; }
-</style>

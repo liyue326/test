@@ -1,7 +1,6 @@
-CREATE TABLE IF NOT EXISTS users (
+-- Schema for the users table
+CREATE TABLE users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    username VARCHAR(64) UNIQUE NOT NULL,
-    email VARCHAR(128) UNIQUE NOT NULL,
-    password_hash VARCHAR(256) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    username TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL
 );
